@@ -1,0 +1,49 @@
+name: MOTION_SCOUT - Scansione Giornaliera
+
+on:
+  schedule:
+    # Gira ogni giorno alle 08:30 UTC (09:30 ora solare / 10:30 ora legale in Italia)
+    - cron: "30 8 * * *"
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Ripristina cache link gia visti
+        uses: actions/cache/restore@v4
+        with:
+          path: data/seen_urls.json
+          key: motion-scout-seen-${{ github.run_id }}
+          restore-keys: |
+            motion-scout-seen-
+
+      - name: Run MOTION_SCOUT
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MIN_SCORE: ${{ vars.MIN_SCORE || '6' }}
+          MAX_ITEMS_PER_RUN: ${{ vars.MAX_ITEMS_PER_RUN || '25' }}
+        run: python -m src.main
+
+      - name: Salva cache link gia visti
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/seen_urls.json
+          key: motion-scout-seen-${{ github.run_id }}

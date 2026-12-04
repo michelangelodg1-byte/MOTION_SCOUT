@@ -1,0 +1,112 @@
+# Configurazione delle fonti per MOTION_SCOUT
+# Puoi aggiungere, modificare o disabilitare (enabled: false) qualsiasi fonte.
+
+pre_filter_keywords:
+  - motion
+  - animator
+  - animation
+  - after effects
+  - cinema 4d
+  - c4d
+  - blender
+  - 3d
+  - 2d
+  - video
+  - visual
+  - vfx
+  - graphics
+  - creative
+  - multimedia
+  - rive
+  - houdini
+  - unreal
+
+# 1. API PUBBLICHE GRATUITE DI JOB BOARD REMOTE (JSON diretto, affidabilissimo)
+remote_apis:
+  - name: "Remotive - Design"
+    type: "remotive"
+    url: "https://remotive.com/api/remote-jobs?category=design&limit=40"
+    enabled: true
+
+  - name: "Arbeitnow - Europe/Remote"
+    type: "arbeitnow"
+    url: "https://www.arbeitnow.com/api/job-board-api"
+    enabled: true
+
+# 2. FEED RSS DI JOB BOARD CREATIVE & REMOTE
+rss_feeds:
+  - name: "We Work Remotely - Design"
+    url: "https://weworkremotely.com/categories/remote-design-jobs.rss"
+    max_items: 25
+    enabled: true
+
+  - name: "Motionographer Jobs"
+    url: "https://jobs.motionographer.com/jobs.rss"
+    max_items: 20
+    enabled: true
+
+# 3. RICERCHE WEB & ATS (pagine Careers dirette di aziende/agenzie + Italia/Europa)
+search_queries:
+  # --- ATS DIRETTI (Greenhouse, Lever, Ashby, Workable) ---
+  - name: "ATS - Motion Designer Remote Europe"
+    query: "site:boards.greenhouse.io OR site:jobs.ashbyhq.com motion designer remote Europe"
+    region: "uk-en"
+    timelimit: "m"
+    max_results: 8
+    enabled: true
+
+  - name: "ATS - 3D / Motion Graphics Designer"
+    query: "site:jobs.lever.co OR site:apply.workable.com motion designer remote"
+    region: "uk-en"
+    timelimit: "m"
+    max_results: 8
+    enabled: true
+
+  # --- ITALIA ---
+  - name: "IT - Offerta lavoro Motion Designer"
+    query: "offerta lavoro motion designer Italia remoto"
+    region: "it-it"
+    timelimit: "m"
+    max_results: 8
+    enabled: true
+
+  - name: "IT - Freelance Motion Designer / After Effects"
+    query: "cercasi motion designer freelance after effects Italia"
+    region: "it-it"
+    timelimit: "m"
+    max_results: 8
+    enabled: true
+
+  - name: "IT - 3D Animator / Motion Graphics agenzia"
+    query: "motion graphic designer cinema 4d blender lavoro Italia"
+    region: "it-it"
+    timelimit: "m"
+    max_results: 6
+    enabled: true
+
+  # --- EUROPA / FREELANCE ---
+  - name: "EU - Freelance Motion Designer"
+    query: "hiring freelance motion designer remote Europe"
+    region: "uk-en"
+    timelimit: "m"
+    max_results: 8
+    enabled: true
+
+  - name: "EU - Senior Motion Designer Remote"
+    query: "motion designer job remote Europe after effects"
+    region: "uk-en"
+    timelimit: "m"
+    max_results: 8
+    enabled: true
+
+# 4. DREAM STUDIOS / PORTALI DIRETTI (aggiungi qui le pagine Careers dei tuoi studi preferiti!)
+web_pages:
+  - name: "Motionographer Jobs Page"
+    url: "https://jobs.motionographer.com/"
+    max_links: 10
+    enabled: true
+
+  - name: "Creative Lives in Progress / It's Nice That Jobs"
+    url: "https://www.ifYouCouldJobs.com/jobs"
+    max_links: 10
+    enabled: true
