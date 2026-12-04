@@ -1,6 +1,7 @@
 # Configurazione delle fonti per MOTION_SCOUT
 # Puoi aggiungere, modificare o disabilitare (enabled: false) qualsiasi fonte.
 
+# Parole chiave mirate per il pre-filtro (evita di sprecare chiamate AI su ruoli non motion)
 pre_filter_keywords:
   - motion
   - animator
@@ -9,23 +10,22 @@ pre_filter_keywords:
   - cinema 4d
   - c4d
   - blender
-  - 3d
-  - 2d
-  - video
-  - visual
   - vfx
-  - graphics
-  - creative
-  - multimedia
+  - 3d artist
+  - 3d generalist
+  - 3d designer
+  - visual designer
+  - multimedia designer
   - rive
   - houdini
-  - unreal
+  - compositor
+  - video editor
 
-# 1. API PUBBLICHE GRATUITE DI JOB BOARD REMOTE (JSON diretto, affidabilissimo)
+# 1. API PUBBLICHE GRATUITE DI JOB BOARD REMOTE (JSON diretto)
 remote_apis:
   - name: "Remotive - Design"
     type: "remotive"
-    url: "https://remotive.com/api/remote-jobs?category=design&limit=40"
+    url: "https://remotive.com/api/remote-jobs?category=design&limit=50"
     enabled: true
 
   - name: "Arbeitnow - Europe/Remote"
@@ -37,76 +37,72 @@ remote_apis:
 rss_feeds:
   - name: "We Work Remotely - Design"
     url: "https://weworkremotely.com/categories/remote-design-jobs.rss"
-    max_items: 25
+    max_items: 30
     enabled: true
 
-  - name: "Motionographer Jobs"
-    url: "https://jobs.motionographer.com/jobs.rss"
-    max_items: 20
-    enabled: true
-
-# 3. RICERCHE WEB & ATS (pagine Careers dirette di aziende/agenzie + Italia/Europa)
+# 3. RICERCHE WEB & ATS (query pulite senza OR annidati)
 search_queries:
-  # --- ATS DIRETTI (Greenhouse, Lever, Ashby, Workable) ---
-  - name: "ATS - Motion Designer Remote Europe"
-    query: "site:boards.greenhouse.io OR site:jobs.ashbyhq.com motion designer remote Europe"
-    region: "uk-en"
-    timelimit: "m"
-    max_results: 8
-    enabled: true
-
-  - name: "ATS - 3D / Motion Graphics Designer"
-    query: "site:jobs.lever.co OR site:apply.workable.com motion designer remote"
-    region: "uk-en"
-    timelimit: "m"
-    max_results: 8
-    enabled: true
-
   # --- ITALIA ---
   - name: "IT - Offerta lavoro Motion Designer"
-    query: "offerta lavoro motion designer Italia remoto"
+    query: "offerta lavoro motion designer Italia"
     region: "it-it"
     timelimit: "m"
     max_results: 8
     enabled: true
 
-  - name: "IT - Freelance Motion Designer / After Effects"
-    query: "cercasi motion designer freelance after effects Italia"
+  - name: "IT - Motion Designer Remoto / Freelance"
+    query: "motion designer freelance remoto Italia"
     region: "it-it"
     timelimit: "m"
     max_results: 8
     enabled: true
 
-  - name: "IT - 3D Animator / Motion Graphics agenzia"
-    query: "motion graphic designer cinema 4d blender lavoro Italia"
+  - name: "IT - Motion Graphic Designer After Effects"
+    query: "motion graphic designer after effects lavoro Italia"
+    region: "it-it"
+    timelimit: "m"
+    max_results: 8
+    enabled: true
+
+  - name: "IT - 3D Artist / Cinema 4D / Blender"
+    query: "3d artist motion cinema 4d blender lavoro Italia"
     region: "it-it"
     timelimit: "m"
     max_results: 6
     enabled: true
 
-  # --- EUROPA / FREELANCE ---
-  - name: "EU - Freelance Motion Designer"
-    query: "hiring freelance motion designer remote Europe"
+  # --- EUROPA / REMOTE ---
+  - name: "EU - Motion Designer Remote Job"
+    query: "motion designer job remote Europe"
     region: "uk-en"
     timelimit: "m"
     max_results: 8
     enabled: true
 
-  - name: "EU - Senior Motion Designer Remote"
-    query: "motion designer job remote Europe after effects"
+  - name: "EU - Freelance Motion Designer"
+    query: "freelance motion designer remote Europe"
     region: "uk-en"
     timelimit: "m"
     max_results: 8
+    enabled: true
+
+  - name: "ATS Greenhouse - Motion Designer"
+    query: "greenhouse motion designer remote"
+    region: "uk-en"
+    timelimit: "m"
+    max_results: 8
+    enabled: true
+
+  - name: "ATS Lever / Ashby - Motion Designer"
+    query: "ashbyhq motion designer remote"
+    region: "uk-en"
+    timelimit: "m"
+    max_results: 6
     enabled: true
 
 # 4. DREAM STUDIOS / PORTALI DIRETTI (aggiungi qui le pagine Careers dei tuoi studi preferiti!)
 web_pages:
-  - name: "Motionographer Jobs Page"
-    url: "https://jobs.motionographer.com/"
-    max_links: 10
-    enabled: true
-
-  - name: "Creative Lives in Progress / It's Nice That Jobs"
-    url: "https://www.ifYouCouldJobs.com/jobs"
-    max_links: 10
+  - name: "If You Could Jobs"
+    url: "https://www.ifyoucouldjobs.com/jobs"
+    max_links: 15
     enabled: true
