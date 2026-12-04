@@ -13,7 +13,7 @@ class RawJobCandidate(BaseModel):
     company: str = ""
     snippet: str = ""
     source_name: str = ""
-    source_type: Literal["api", "rss", "search", "web"] = "web"
+    source_type: Literal["api", "rss", "search", "web", "email"] = "web"
 
 
 class JobAnalysis(BaseModel):

@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 
 from src.analyzer import GeminiJobAnalyzer
 from src.collectors import (
+    collect_linkedin_emails,
     collect_remote_apis,
     collect_rss,
     collect_search,
@@ -70,6 +71,20 @@ def run(args: argparse.Namespace) -> None:
     # 1. RACCOLTA CANDIDATI
     logger.info("=== FASE 1: Raccolta offerte Motion Design ===")
     raw_candidates: list[RawJobCandidate] = []
+    if not args.skip_email:
+        imap_email = os.getenv("LINKEDIN_IMAP_EMAIL", "").strip()
+        imap_pass = os.getenv("LINKEDIN_IMAP_PASSWORD", "").strip()
+        imap_host = os.getenv("LINKEDIN_IMAP_HOST", "imap.gmail.com").strip()
+        imap_days = int(os.getenv("LINKEDIN_IMAP_DAYS", "3"))
+        if imap_email and imap_pass:
+            raw_candidates.extend(
+                collect_linkedin_emails(
+                    imap_host=imap_host,
+                    email_address=imap_email,
+                    app_password=imap_pass,
+                    days_back=imap_days,
+                )
+            )
     if not args.skip_apis:
         raw_candidates.extend(
             collect_remote_apis(sources.get("remote_apis", []), keywords=keywords)
@@ -124,8 +139,8 @@ def run(args: argparse.Namespace) -> None:
 
     for idx, candidate in enumerate(candidates[:max_items], start=1):
         logger.info("[%d/%d] Analizzo: %s", idx, min(len(candidates), max_items), candidate.url)
-        # Se arriva da API JSON ha già la descrizione completa, evita scraping inutile
-        if candidate.source_type == "api" and len(candidate.snippet) > 300:
+        # Se arriva da API JSON o da email LinkedIn ha già i dettagli puliti, evita scraping inutile
+        if candidate.source_type in ("api", "email") and len(candidate.snippet) > 60:
             page_text = candidate.snippet
         else:
             page_text = fetch_page_text(candidate.url)
@@ -195,6 +210,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--collect-only", action="store_true", help="Raccoglie solo i link senza usare AI.")
     parser.add_argument("--dry-run", action="store_true", help="Analizza con AI ma non invia su Telegram.")
     parser.add_argument("--limit", type=int, default=0, help="Limita il numero di offerte analizzate.")
+    parser.add_argument("--skip-email", action="store_true", help="Salta la lettura delle email LinkedIn Job Alerts.")
     parser.add_argument("--skip-apis", action="store_true", help="Salta le API job board remote.")
     parser.add_argument("--skip-rss", action="store_true", help="Salta i feed RSS.")
     parser.add_argument("--skip-search", action="store_true", help="Salta le ricerche web/ATS.")
