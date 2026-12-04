@@ -3,6 +3,8 @@ __pycache__/
 .venv/
 venv/
 .env
+credentials.json
+service_account.json
 data/seen_urls.json
 data/last_run.json
 data/offerte.csv

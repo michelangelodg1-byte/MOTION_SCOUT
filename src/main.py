@@ -19,6 +19,7 @@ from src.collectors import (
 )
 from src.models import JobRecord, RawJobCandidate
 from src.notifier import TelegramNotifier
+from src.sheets import GoogleSheetsClient
 from src.storage import LocalStorage, normalize_url
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -67,6 +68,23 @@ def run(args: argparse.Namespace) -> None:
 
     storage = LocalStorage(DATA_DIR)
     seen_urls = storage.load_seen_urls()
+
+    # Inizializza Google Sheets se configurato
+    sheets_client: GoogleSheetsClient | None = None
+    sheet_id = os.getenv("GOOGLE_SHEET_ID", "").strip()
+    if sheet_id and not args.dry_run and not args.collect_only:
+        try:
+            sheets_client = GoogleSheetsClient(
+                sheet_id=sheet_id,
+                worksheet_name=os.getenv("GOOGLE_SHEET_WORKSHEET", "Offerte"),
+                service_account_json=os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON"),
+                service_account_file=os.getenv("GOOGLE_SERVICE_ACCOUNT_FILE"),
+            )
+            sheet_urls = sheets_client.get_existing_urls()
+            seen_urls.update(sheet_urls)
+            logger.info("Google Sheets connesso (%d URL già in archivio).", len(sheet_urls))
+        except Exception as exc:
+            logger.warning("Google Sheets non disponibile, proseguo senza: %s", exc)
 
     # 1. RACCOLTA CANDIDATI
     logger.info("=== FASE 1: Raccolta offerte Motion Design ===")
@@ -193,6 +211,9 @@ def run(args: argparse.Namespace) -> None:
                 f"  {a.summary}\n  {rec.url}\n"
             )
         return
+
+    if sheets_client and accepted:
+        sheets_client.append_jobs(accepted)
 
     tg_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     tg_chat = os.getenv("TELEGRAM_CHAT_ID", "").strip()

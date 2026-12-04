@@ -41,6 +41,9 @@ jobs:
           LINKEDIN_IMAP_PASSWORD: ${{ secrets.LINKEDIN_IMAP_PASSWORD }}
           LINKEDIN_IMAP_HOST: ${{ vars.LINKEDIN_IMAP_HOST || 'imap.gmail.com' }}
           LINKEDIN_IMAP_DAYS: ${{ vars.LINKEDIN_IMAP_DAYS || '3' }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GOOGLE_SHEET_WORKSHEET: ${{ vars.GOOGLE_SHEET_WORKSHEET || 'Offerte' }}
           MIN_SCORE: ${{ vars.MIN_SCORE || '6' }}
           MAX_ITEMS_PER_RUN: ${{ vars.MAX_ITEMS_PER_RUN || '25' }}
         run: python -m src.main
